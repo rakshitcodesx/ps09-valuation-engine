@@ -1,0 +1,18 @@
+# Hackathon Blueprint Rules (React + Vite / FastAPI)
+
+## 1. Tech Stack & Layout
+- Frontend: React + Vite (`frontend/`), plain CSS using variables in `frontend/src/styles/tokens.css`.
+- Backend: FastAPI (`backend/`), stateless REST endpoints with CORS enabled and `/health` probe.
+- Keep `frontend/src/lib/api.js` and `frontend/src/hooks/useDemoMode.js` intact.
+
+## 2. Dark Architectural Blueprint UI (Strict)
+- **Zero Glassmorphism:** Never use `backdrop-filter: blur()`, translucent cards, or soft blurry drop shadows.
+- **Solid Floating Cards:** All cards must use `#0d131d` background, `1.5px solid #475b7d` border, `8px` radius, and hard offset shadows (`4px 4px 0px #030508` inner / `6px 6px 0px #030508` major).
+- **Color Palette:** Canvas `#090d14`, recesses `#070a0f` / `#06090f`, dividers `#2a3d5e`, primary cobalt `#1d63ff` / `#3b82f6`, cyan `#22d3ee`, emerald `#10b981`, amber `#f59e0b`, red `#ef4444`, muted text `#6b7c94`.
+- **Typography:** `--font-display` (`Alata`) for primary headings, `--font-body` (`Instrument Sans`) for body copy, `--font-mono` (`JetBrains Mono`) for IDs, timestamps, badges, rulers, and counters. Always apply `font-variant-numeric: tabular-nums` to numbers and timers.
+
+## 3. Hackathon Demo Safeguards
+- Default to **Demo Mode** (`mode === "demo"`) with rich, realistic in-browser simulated data so the app works immediately even if the backend is offline or cold-starting.
+- **Live Mode** (`mode === "live"`) must call `import.meta.env.VITE_BACKEND_URL` via `apiFetch` and automatically fall back to Demo Mode on network errors or timeouts.
+- Include `@media (prefers-reduced-motion: reduce)` whenever adding keyframe animations.
+- Always verify frontend changes with `npm run build` in `frontend/` with zero errors.

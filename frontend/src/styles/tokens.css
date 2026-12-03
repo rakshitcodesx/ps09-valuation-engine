@@ -1,0 +1,47 @@
+:root {
+  --bg-canvas: #090d14;
+  --bg-card: #0d131d;
+  --bg-recess: #070a0f;
+  --bg-recess-deep: #06090f;
+
+  --border-card: #475b7d;
+  --border-divider: #2a3d5e;
+  --shadow-card: 4px 4px 0px #030508;
+  --shadow-panel: 6px 6px 0px #030508;
+  --radius-card: 8px;
+
+  --accent-cobalt: #1d63ff;
+  --accent-cobalt-bright: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --text-primary: #e2e8f0;
+  --text-muted: #6b7c94;
+
+  --font-display: 'Alata', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  background-image:
+    linear-gradient(rgba(71, 91, 125, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 91, 125, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
