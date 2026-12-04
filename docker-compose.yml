@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: valuation-engine-api
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      CORS_ORIGINS: "http://localhost:5173,http://localhost:80"
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - valuation-network
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: valuation-engine-web
+    ports:
+      - "80:80"
+    environment:
+      VITE_BACKEND_URL: "http://api:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - valuation-network
+
+networks:
+  valuation-network:
+    driver: bridge
+
+volumes:
+  data:

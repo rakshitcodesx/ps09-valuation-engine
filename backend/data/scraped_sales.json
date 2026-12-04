@@ -1,0 +1,217 @@
+{
+  "scraped_at": "2026-12-03T20:39:55.558779+00:00",
+  "source": "www.amazon.in",
+  "record_count": 21,
+  "sales": [
+    {
+      "id": "AMZ-B0FNMP4BC4",
+      "label": "Galaxy S25 FE 5G with Galaxy AI (JetBlack, , 256GB Storage), 12MP Front Camera, ProVisual Engine, Long Battery Life (Fair)",
+      "age_months": 18,
+      "storage_gb": 256.0,
+      "sale_price": 52299.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BT9CXXXX",
+      "label": "Galaxy S23 Ultra 5G (Green, 12GB, 256GB Storage (Fair)",
+      "age_months": 46,
+      "storage_gb": 256.0,
+      "sale_price": 79994.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKL9MQ8",
+      "label": "Galaxy S25 Ultra 5G (Titanium Whitesilver, , 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 104999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKNQW8F",
+      "label": "Galaxy S25 Ultra 5G (Titanium Black, , 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 104999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKMV3ZC",
+      "label": "Galaxy S25 Ultra 5G (Titanium Gray, , 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 104999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0H2J3PRKV",
+      "label": "Galaxy S25 5G (Icyblue, , 256GB Storage (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 64899.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKNLFBG",
+      "label": "Galaxy S25 5G with Galaxy AI (Silver Shadow, , 256GB Storage), Snapdragon 8 Elite, 50 MP Camera with ProVisual Engine and 4000mAh Battery (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 62000.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKNKCYX",
+      "label": "Galaxy S25 Ultra 5G (Titanium Silverblue, , 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 104999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKNQ4YR",
+      "label": "Galaxy S25 5G with Galaxy AI (Navy, , 256GB Storage), Snapdragon 8 Elite, 50 MP Camera with ProVisual Engine and 4000mAh Battery (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 62299.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0F7LL5ZXX",
+      "label": "Galaxy S25 Edge 5G (Titanium JetBlack, , 512GB Storage (Fair)",
+      "age_months": 23,
+      "storage_gb": 512.0,
+      "sale_price": 71999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B09SH994JW",
+      "label": "Galaxy S22 Ultra 5G (Phantom Black, 12GB, 256GB Storage) with No Cost EMI/Additional Exchange Offers (Fair)",
+      "age_months": 58,
+      "storage_gb": 256.0,
+      "sale_price": 73999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BT9FDZ8N",
+      "label": "Galaxy S23 Ultra 5G (Phantom Black, 12GB, 256GB Storage (Fair)",
+      "age_months": 46,
+      "storage_gb": 256.0,
+      "sale_price": 79999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B09XDR98J4",
+      "label": "Galaxy S22 Ultra 5G (Green, 12GB, 256GB Storage) with No Cost EMI/Additional Exchange Offers (Fair)",
+      "age_months": 58,
+      "storage_gb": 256.0,
+      "sale_price": 73999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0H3FHXMFJ",
+      "label": "Galaxy S25 5G (Mint, 256 GB (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 61680.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BRSLH4B5",
+      "label": "Galaxy S23 Ultra 5G (Cream, 12GB, 256GB Storage (Fair)",
+      "age_months": 46,
+      "storage_gb": 256.0,
+      "sale_price": 79999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0DSKKGS1Y",
+      "label": "Galaxy S25 5G with Galaxy AI (Mint, , 256GB Storage), Snapdragon 8 Elite, 50 MP Camera with ProVisual Engine and 4000mAh Battery (Fair)",
+      "age_months": 23,
+      "storage_gb": 256.0,
+      "sale_price": 62199.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BTYVNQG6",
+      "label": "Galaxy S23 Ultra 5G (, 512GB Storage) (Phantom Black (Fair)",
+      "age_months": 46,
+      "storage_gb": 512.0,
+      "sale_price": 83999.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BTYVV6TD",
+      "label": "Galaxy S23 Ultra 5G (Cream, , 512GB Storage (Fair)",
+      "age_months": 46,
+      "storage_gb": 512.0,
+      "sale_price": 83499.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0BT9G7RYH",
+      "label": "Galaxy S23 Ultra 5G (Green, 12GB, 512GB Storage (Fair)",
+      "age_months": 46,
+      "storage_gb": 512.0,
+      "sale_price": 87900.0,
+      "condition_factor": 0.75,
+      "battery_pct": 80.0,
+      "source": "https://www.amazon.in/s?k=galaxy+s25+ultra+refurbished&i=electronics"
+    },
+    {
+      "id": "AMZ-B0HFZL9L3Q",
+      "label": "Galaxy S26 FE 5G with Galaxy AI (Graphite, , 256GB Storage (Good)",
+      "age_months": 10,
+      "storage_gb": 256.0,
+      "sale_price": 69990.0,
+      "condition_factor": 0.88,
+      "battery_pct": 87.0,
+      "source": "https://www.amazon.in/s?k=samsung+galaxy+renewed&i=electronics"
+    },
+    {
+      "id": "AMZ-B0HJ1YVT1V",
+      "label": "Galaxy A36 5G (Dark Blue, , 128GB Storage (Good)",
+      "age_months": 21,
+      "storage_gb": 128.0,
+      "sale_price": 27500.0,
+      "condition_factor": 0.88,
+      "battery_pct": 87.0,
+      "source": "https://www.amazon.in/s?k=samsung+galaxy+renewed&i=electronics"
+    }
+  ]
+}
