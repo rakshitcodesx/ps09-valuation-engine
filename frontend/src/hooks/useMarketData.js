@@ -10,16 +10,18 @@
  *   sales        SaleRecord[]  — real scraped listings (may be [])
  *   scrapedAt    ISO string or null
  *   source       string — domain label from backend (e.g. "amazon.in")
- *   recordCount  number
+ *   recordCount  number — count of current sales (filtered or unfiltered)
+ *   totalCached  number | null — total unfiltered count when brand/model filter is active
  *   error        string or null — set when status === "error"
  *   isSyncing    boolean — true while a /refresh POST is in flight
  *   syncError    string or null — last refresh error (independent of initial load)
  *
  * Methods
  * -------
- *   loadSales()     fetch cached sales (GET /api/sales); called on mount
- *   refreshSales()  force live scrape (POST /api/sales/refresh); returns
- *                   the new SaleRecord[] array or null on failure
+ *   loadSales(filter)   fetch cached sales (GET /api/sales?brand=...&model=...);
+ *                       called on mount or when brand/model changes
+ *   refreshSales(filter) force live scrape (POST /api/sales/refresh); returns
+ *                       the new SaleRecord[] array or null on failure
  */
 
 import { useState, useCallback } from "react";
@@ -31,6 +33,7 @@ export function useMarketData() {
   const [scrapedAt, setScrapedAt] = useState(null);
   const [source, setSource] = useState(null);
   const [recordCount, setRecordCount] = useState(0);
+  const [totalCached, setTotalCached] = useState(null);
   const [error, setError] = useState(null);
 
   const [isSyncing, setIsSyncing] = useState(false);
@@ -42,13 +45,14 @@ export function useMarketData() {
     setScrapedAt(payload?.scraped_at ?? null);
     setSource(payload?.source ?? null);
     setRecordCount(payload?.record_count ?? rows.length);
+    setTotalCached(payload?.total_cached ?? null);
   }, []);
 
-  const loadSales = useCallback(async () => {
+  const loadSales = useCallback(async (filter = {}) => {
     setStatus("loading");
     setError(null);
     try {
-      const payload = await fetchLiveSales();
+      const payload = await fetchLiveSales(filter);
       _applyPayload(payload);
       setStatus("ready");
       return Array.isArray(payload?.sales) ? payload.sales : [];
@@ -81,6 +85,7 @@ export function useMarketData() {
     scrapedAt,
     source,
     recordCount,
+    totalCached,
     error,
     isSyncing,
     syncError,

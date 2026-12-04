@@ -309,7 +309,9 @@ export function SalesAndListingPanel({
         label: firstModel.name,
         age_months: age,
       }));
-      if (onModelSelect) onModelSelect({ brand: nextBrand, model: firstModel.name });
+      if (onModelSelect) {
+        onModelSelect({ brand: nextBrand, model: firstModel.name, age_months: age });
+      }
     }
   };
 
@@ -324,7 +326,9 @@ export function SalesAndListingPanel({
         label: found.name,
         age_months: age,
       }));
-      if (onModelSelect) onModelSelect({ brand: selectedBrand, model: nextModelName });
+      if (onModelSelect) {
+        onModelSelect({ brand: selectedBrand, model: nextModelName, age_months: age });
+      }
     }
   };
 
@@ -339,6 +343,14 @@ export function SalesAndListingPanel({
   if (listing !== prevListingRef) {
     setPrevListingRef(listing);
     setListingDraft(toFormDraft(listing));
+    for (const brandName of BRANDS) {
+      const match = modelsForBrand(brandName).find((m) => m.name === listing?.label);
+      if (match) {
+        if (brandName !== selectedBrand) setSelectedBrand(brandName);
+        if (match.name !== selectedModel) setSelectedModel(match.name);
+        break;
+      }
+    }
   }
 
   const [showAddSale, setShowAddSale] = useState(false);

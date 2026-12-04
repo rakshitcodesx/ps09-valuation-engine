@@ -484,8 +484,13 @@ def _iqr_filter(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
 # Normalise raw row → estimator-compatible SaleRecord dict
 # ---------------------------------------------------------------------------
 
-def _normalise(record: dict[str, Any], idx: int) -> dict[str, Any]:
-    return {
+def _normalise(
+    record: dict[str, Any],
+    idx: int,
+    brand: str | None = None,
+    model: str | None = None,
+) -> dict[str, Any]:
+    item: dict[str, Any] = {
         "id": str(record.get("id", f"SCR-{idx + 1:03d}")),
         "label": str(record.get("label", f"Scraped #{idx + 1}")).strip(),
         "age_months": max(0, int(round(float(record["age_months"])))),
@@ -495,6 +500,13 @@ def _normalise(record: dict[str, Any], idx: int) -> dict[str, Any]:
         "battery_pct": max(0.0, min(100.0, float(record.get("battery_pct", 90.0)))),
         "source": str(record.get("source", "")),
     }
+    rec_brand = record.get("brand") or brand
+    rec_model = record.get("model") or model
+    if rec_brand:
+        item["brand"] = str(rec_brand)
+    if rec_model:
+        item["model"] = str(rec_model)
+    return item
 
 
 def _is_valid_raw(record: dict[str, Any]) -> bool:
@@ -579,6 +591,22 @@ def build_search_urls(brand: str | None, model: str | None) -> list[str]:
     return list(SOURCE_URLS)
 
 
+def _merge_with_existing_cache(new_records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Merge newly scraped records with existing cached comps by ID without wiping other brands."""
+    existing = load_cached_sales()
+    existing_sales = existing.get("sales", []) if isinstance(existing, dict) else []
+    merged_by_id: dict[str, dict[str, Any]] = {}
+    for rec in existing_sales:
+        rec_id = rec.get("id")
+        if rec_id:
+            merged_by_id[str(rec_id)] = rec
+    for rec in new_records:
+        rec_id = rec.get("id")
+        if rec_id:
+            merged_by_id[str(rec_id)] = rec
+    return list(merged_by_id.values())
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -630,7 +658,7 @@ def run_scrape_pipeline(
     normalised: list[dict[str, Any]] = []
     for i, row in enumerate(deduped):
         if _is_valid_raw(row):
-            normalised.append(_normalise(row, i))
+            normalised.append(_normalise(row, i, brand=brand, model=model))
 
     if len(normalised) < MIN_VALID_LISTINGS:
         raise ScraperError(
@@ -650,11 +678,12 @@ def run_scrape_pipeline(
         )
 
     source_label = ", ".join(domains_hit) if domains_hit else "amazon.in"
+    merged_sales = _merge_with_existing_cache(filtered)
     payload: dict[str, Any] = {
         "scraped_at": datetime.now(timezone.utc).isoformat(),
         "source": source_label,
-        "record_count": len(filtered),
-        "sales": filtered,
+        "record_count": len(merged_sales),
+        "sales": merged_sales,
     }
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False))

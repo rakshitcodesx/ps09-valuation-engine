@@ -9,10 +9,21 @@ import { BackendEmptyState } from './components/BackendEmptyState';
 import { postEstimate } from './lib/api';
 import { useMarketData } from './hooks/useMarketData';
 import { evaluateValuation } from './lib/localEstimator';
+import { BRANDS, modelsForBrand, ageMonthsFromLaunch } from './lib/phoneCatalog';
+
+const DEFAULT_BRAND = BRANDS[0];
+const DEFAULT_MODEL = modelsForBrand(DEFAULT_BRAND)[0];
+
+const INITIAL_FILTER = {
+  brand: DEFAULT_BRAND,
+  model: DEFAULT_MODEL?.name ?? '',
+};
 
 const INITIAL_LISTING = {
-  label: 'iPhone 15 256GB (Good)',
-  age_months: 11,
+  label: DEFAULT_MODEL?.name ?? 'iPhone 18 Pro Max',
+  age_months: DEFAULT_MODEL
+    ? ageMonthsFromLaunch(DEFAULT_MODEL.launchYear, DEFAULT_MODEL.launchMonth)
+    : 3,
   storage_gb: 256,
   condition_factor: 0.88,
   battery_pct: 90,
@@ -53,6 +64,7 @@ function App() {
   const requestSeqRef = useRef(0);
   const salesRef = useRef(sales);
   const listingRef = useRef(listing);
+  const activeFilterRef = useRef(INITIAL_FILTER);
 
   useEffect(() => {
     salesRef.current = sales;
@@ -101,12 +113,12 @@ function App() {
     runEstimateRef.current = runEstimate;
   });
 
-  // On mount: load cached scraped sales then immediately run an estimate.
+  // On mount: load cached scraped sales for default brand/model then run estimate.
   useEffect(() => {
     let cancelled = false;
 
     async function init() {
-      const freshSales = await market.loadSales();
+      const freshSales = await market.loadSales(activeFilterRef.current);
       if (cancelled) return;
       if (freshSales && freshSales.length > 0) {
         setSales(freshSales);
@@ -122,23 +134,39 @@ function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleRefresh = useCallback(async (filter = {}) => {
-    const freshSales = await market.refreshSales(filter);
+  const handleRefresh = useCallback(async (filter = null) => {
+    const targetFilter =
+      filter && typeof filter === 'object' && ('brand' in filter || 'model' in filter)
+        ? filter
+        : activeFilterRef.current;
+    const freshSales = await market.refreshSales(targetFilter);
     if (freshSales && freshSales.length > 0) {
       setSales(freshSales);
       runEstimateRef.current(freshSales, listingRef.current);
     }
   }, [market]);
 
-  const handleModelSelect = useCallback(({ brand, model }) => {
-    // When the user changes brand/model, trigger a targeted scrape for
-    // that phone family so Past Sales comps update to match the selection.
-    handleRefresh({ brand, model });
-  }, [handleRefresh]);
+  const handleModelSelect = useCallback(async ({ brand, model, age_months }) => {
+    activeFilterRef.current = { brand, model };
+    const nextListing = {
+      ...listingRef.current,
+      label: model,
+      ...(typeof age_months === 'number' && Number.isFinite(age_months)
+        ? { age_months }
+        : {}),
+    };
+    setListing(nextListing);
+    const filteredSales = await market.loadSales({ brand, model });
+    if (filteredSales) {
+      setSales(filteredSales);
+      runEstimateRef.current(filteredSales, nextListing);
+    }
+  }, [market]);
 
   const handleReset = useCallback(async () => {
     requestSeqRef.current += 1;
-    const freshSales = await market.loadSales();
+    activeFilterRef.current = INITIAL_FILTER;
+    const freshSales = await market.loadSales(INITIAL_FILTER);
     if (freshSales && freshSales.length > 0) {
       setSales(freshSales);
       setListing(INITIAL_LISTING);
@@ -183,7 +211,7 @@ function App() {
     syncError: market.syncError,
     scrapedAt: market.scrapedAt,
     recordCount: market.recordCount,
-    onSync: handleRefresh,
+    onSync: () => handleRefresh(),
   };
 
   return (
@@ -205,7 +233,7 @@ function App() {
               error={market.error}
               isSyncing={market.isSyncing}
               syncError={market.syncError}
-              onSync={handleRefresh}
+              onSync={() => handleRefresh()}
             />
           ) : (
             <>
@@ -219,7 +247,7 @@ function App() {
                 </div>
               ) : null}
 
-              <TelemetryStrip sales={sales} result={valuationResult} />
+              <TelemetryStrip sales={sales} result={valuationResult} totalCached={market.totalCached} />
 
               <SalesAndListingPanel
                 listing={listing}

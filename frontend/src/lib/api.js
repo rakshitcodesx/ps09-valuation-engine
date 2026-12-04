@@ -36,10 +36,18 @@ export async function apiFetch(path, options = {}, timeoutMs = 8000) {
 
 /**
  * Fetch the current cached scraped sales from the backend.
- * Returns { scraped_at, source, record_count, sales[] } or throws.
+ * Returns { scraped_at, source, record_count, sales[], total_cached? } or throws.
+ *
+ * @param {{ brand?: string, model?: string }} [filter] - optional phone family filter
+ * @param {number} [timeoutMs]
  */
-export function fetchLiveSales(timeoutMs = 10000) {
-  return apiFetch("/api/sales", {}, timeoutMs);
+export function fetchLiveSales(filter = {}, timeoutMs = 10000) {
+  const params = new URLSearchParams();
+  if (filter.brand) params.append("brand", filter.brand);
+  if (filter.model) params.append("model", filter.model);
+  const queryString = params.toString();
+  const path = queryString ? `/api/sales?${queryString}` : "/api/sales";
+  return apiFetch(path, {}, timeoutMs);
 }
 
 /**

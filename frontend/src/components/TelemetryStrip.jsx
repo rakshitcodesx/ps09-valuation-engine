@@ -8,7 +8,7 @@ function getAgreementPillStyle(agreementLevel, isValid) {
   return 'bg-[#FFE4E6] text-[#9F1239]';
 }
 
-export function TelemetryStrip({ sales = [], result = null }) {
+export function TelemetryStrip({ sales = [], result = null, totalCached = null }) {
   const isValid = Boolean(result?.valid);
   const methodA = result?.method_a ?? null;
   const methodB = result?.method_b ?? null;
@@ -26,6 +26,11 @@ export function TelemetryStrip({ sales = [], result = null }) {
 
   const hasRange = isValid && priceLow !== null && priceHigh !== null;
 
+  // Show filtered count vs total cached (e.g., "5 / 21")
+  const salesCountLabel = totalCached !== null 
+    ? `${sales.length} / ${totalCached}` 
+    : String(sales.length);
+
   return (
     <section
       aria-label="Valuation telemetry summary"
@@ -38,7 +43,7 @@ export function TelemetryStrip({ sales = [], result = null }) {
           [ PAST SALES ]
         </div>
         <div className="mt-2 font-mono-num text-2xl font-bold tabular-nums sm:text-3xl">
-          {sales.length}
+          {salesCountLabel}
         </div>
         {hasRange ? (
           <div className="mt-2 font-mono-num text-[10px] text-[#A2C3CA]/70 tabular-nums">

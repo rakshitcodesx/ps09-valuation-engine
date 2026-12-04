@@ -22,6 +22,14 @@ class SaleRecord(BaseModel):
         default=90.0,
         description="Battery maximum capacity percentage (0-100).",
     )
+    brand: str | None = Field(
+        default=None,
+        description="Optional smartphone brand display name.",
+    )
+    model: str | None = Field(
+        default=None,
+        description="Optional smartphone model display name.",
+    )
 
 
 class PhoneListingInput(BaseModel):
