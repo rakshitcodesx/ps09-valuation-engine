@@ -247,7 +247,7 @@ function App() {
                 </div>
               ) : null}
 
-              <TelemetryStrip sales={sales} result={valuationResult} totalCached={market.totalCached} />
+              <TelemetryStrip sales={sales} result={valuationResult} />
 
               <SalesAndListingPanel
                 listing={listing}
